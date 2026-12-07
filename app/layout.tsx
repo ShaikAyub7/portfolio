@@ -1,39 +1,34 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import "@fontsource-variable/bricolage-grotesque/standard.css";
+import "@fontsource-variable/geist-mono";
 import "./globals.css";
-import Navbar from "@/components/Navbar";
-import Cursor from "@/components/Cursor";
+import SiteNav from "@/components/SiteNav";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+const title = "Shaik Ayub | Frontend Developer";
+const description =
+  "Frontend developer from Hyderabad building fast, readable interfaces with React, Next.js and TypeScript. See projects, skills and how to get in touch.";
 
 export const metadata: Metadata = {
-  title: "Shaik Ayub",
-  description: "shaik ayub portfolio",
+  metadataBase: new URL("https://shaik-ayub.vercel.app"),
+  title,
+  description,
+  openGraph: { title, description, type: "website", url: "/" },
 };
 
 export default function RootLayout({
   children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) 
-{
+}: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
-    >
-      <body className="min-h-full flex flex-col">
-        <Cursor />
-        <Navbar />
-        {children}
+    <html lang="en">
+      <body className="min-h-screen antialiased">
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[60] focus:bg-accent focus:px-3 focus:py-2 focus:text-ink"
+        >
+          Skip to content
+        </a>
+        <SiteNav />
+        <main id="main" tabIndex={-1}>{children}</main>
       </body>
     </html>
   );

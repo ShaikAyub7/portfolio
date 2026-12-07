@@ -1,25 +1,36 @@
-"use client";
-import { motion } from "framer-motion";
+import { LuGraduationCap } from "react-icons/lu";
+import { education, profile } from "@/data";
 
 export default function About() {
   return (
-    <section id="about" className="w-full py-16 px-4">
-      <motion.div
-        className="max-w-3xl mx-auto text-center"
-        initial={{ opacity: 0, y: 30 }}
-        whileInView={{ opacity: 1, y: 0 }}
-      >
-        <h1 className="text-2xl sm:text-3xl font-bold mb-6">About Me</h1>
-
-        <p className=" leading-7 sm:leading-8 text-sm sm:text-base">
-          Hi, I’m Shaik Ayub, a passionate front-end developer dedicated to
-          crafting seamless, user-friendly web experiences. With a keen eye for
-          detail and a love for clean code, I specialize in turning ideas into
-          visually stunning and functional interfaces. I thrive on solving
-          challenges and building responsive, interactive websites that not only
-          look great but also perform exceptionally well across all devices.
-        </p>
-      </motion.div>
+    <section id="about" className="site-wrap content-section about-grid" aria-labelledby="about-title">
+      <div>
+        <h2 id="about-title" className="section-title">About me<span>.</span></h2>
+        <div className="about-copy">
+          <p>
+            I&rsquo;m {profile.name}, a computer science student in Hyderabad. I
+            like working where an interface meets real data, from loading and
+            empty states to forms that explain how to fix an error.
+          </p>
+          <p>
+            Outside of college, I build projects with live APIs and experiment
+            with what runs directly in the browser. I&rsquo;m looking for a
+            frontend role or internship where I can keep building and learning.
+          </p>
+        </div>
+      </div>
+      <div className="education-card">
+        <h3><LuGraduationCap aria-hidden="true" /> Education</h3>
+        <ul>
+          {education.map((item) => (
+            <li key={item.school}>
+              <p className="education-years">{item.years}</p>
+              <p className="font-semibold">{item.school}</p>
+              <p className="text-muted">{item.detail}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
     </section>
   );
 }

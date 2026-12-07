@@ -1,74 +1,63 @@
-"use client";
+import { FaEnvelope, FaGithub, FaLinkedin } from "react-icons/fa6";
+import { profile } from "@/data";
+import ContactForm from "@/components/ContactForm";
 
-import { motion } from "framer-motion";
-import { FaEnvelope, FaGithub, FaLinkedin } from "react-icons/fa";
-import { postForm } from "@/utils/action";
-import ContactForm from "./ContactForm";
+const links = [
+  {
+    label: "Email",
+    value: profile.email,
+    href: `mailto:${profile.email}`,
+    Icon: FaEnvelope,
+  },
+  {
+    label: "GitHub",
+    value: profile.githubHandle,
+    href: profile.github,
+    Icon: FaGithub,
+  },
+  {
+    label: "LinkedIn",
+    value: profile.linkedinHandle,
+    href: profile.linkedin,
+    Icon: FaLinkedin,
+  },
+];
 
 export default function Contact() {
-  const handleSubmit = async (
-    e: React.FormEvent<HTMLFormElement>,
-  ): Promise<void> => {
-    e.preventDefault();
-
-    const formData = new FormData(e.currentTarget);
-    await postForm(formData);
-  };
-
   return (
     <section
       id="contact"
-      className="w-full py-20 px-4 bg-gradient-to-b from-[#0f172a] to-[#020617] text-white"
+      className="site-wrap content-section" aria-labelledby="contact-title"
     >
-      <div className="max-w-5xl mx-auto text-center">
-        <motion.h2
-          className="text-3xl sm:text-4xl font-bold mb-4 bg-gradient-to-r from-blue-400 to-purple-500 bg-clip-text text-transparent"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-        >
-          Let’s Connect 🚀
-        </motion.h2>
+      <div className="contact-panel">
+        <div>
+          <h2 id="contact-title" className="section-title">Get in touch<span>.</span></h2>
+          <p className="section-intro max-w-sm">
+            Hiring for a frontend role or internship, or want to build
+            something together? Send a message and I&rsquo;ll reply by email.
+          </p>
 
-        <p className="text-gray-400 mb-12 max-w-xl mx-auto">
-          Have a project in mind or just want to say hi? I’d love to hear from
-          you!
-        </p>
-
-        <div className="grid gap-6 sm:grid-cols-2 md:grid-cols-3 mb-12">
-          <motion.a
-            href="mailto:skayub929@gmail.com"
-            whileHover={{ scale: 1.05 }}
-            className="group flex flex-col items-center gap-3 p-6 rounded-2xl bg-white/10 border border-white/20 backdrop-blur-xl hover:bg-white/20 transition shadow-lg"
-          >
-            <FaEnvelope className="text-4xl text-blue-400 group-hover:scale-110 transition" />
-            <span className="font-semibold">Email</span>
-            <span className="text-sm text-gray-400">skayub929@gmail.com</span>
-          </motion.a>
-
-          <motion.a
-            href="https://github.com/ShaikAyub7"
-            target="_blank"
-            rel="noopener noreferrer"
-            whileHover={{ scale: 1.05 }}
-            className="group flex flex-col items-center gap-3 p-6 rounded-2xl bg-white/10 border border-white/20 backdrop-blur-xl hover:bg-white/20 transition shadow-lg"
-          >
-            <FaGithub className="text-4xl group-hover:scale-110 transition" />
-            <span className="font-semibold">GitHub</span>
-            <span className="text-sm text-gray-400">ShaikAyub7</span>
-          </motion.a>
-
-          <motion.a
-            href="https://www.linkedin.com/in/shaik-ayub7"
-            target="_blank"
-            rel="noopener noreferrer"
-            whileHover={{ scale: 1.05 }}
-            className="group flex flex-col items-center gap-3 p-6 rounded-2xl bg-white/10 border border-white/20 backdrop-blur-xl hover:bg-white/20 transition shadow-lg"
-          >
-            <FaLinkedin className="text-4xl text-blue-500 group-hover:scale-110 transition" />
-            <span className="font-semibold">LinkedIn</span>
-            <span className="text-sm text-gray-400">shaik-ayub7</span>
-          </motion.a>
+          <ul className="contact-links">
+            {links.map(({ label, value, href, Icon }) => (
+              <li key={label}>
+                <a
+                  href={href}
+                  {...(href.startsWith("http")
+                    ? { target: "_blank", rel: "noopener noreferrer" }
+                    : {})}
+                  className="flex items-center gap-4 py-3 hover:underline"
+                >
+                  <Icon aria-hidden="true" className="text-xl" />
+                  <span>
+                    <span className="block text-sm text-muted">{label}</span>
+                    <span className="font-medium">{value}</span>
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
+
         <ContactForm />
       </div>
     </section>

@@ -1,76 +1,97 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { useActionState } from "react";
+import { sendMessage, type ContactState } from "@/utils/action";
+
+const initialState: ContactState = { status: "idle", message: "" };
+
+const fieldClass =
+  "mt-2 w-full border border-line bg-surface px-3 py-2.5 text-base";
 
 export default function ContactForm() {
+  const [state, formAction, pending] = useActionState(
+    sendMessage,
+    initialState,
+  );
+
   return (
-    <section id="contact" className="py-20 px-4">
-      <motion.div
-        className="max-w-2xl mx-auto"
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-      >
-        <h1 className="text-3xl font-bold text-center mb-10">Contact</h1>
+    <form action={formAction} className="contact-form space-y-5">
+      <div>
+        <label htmlFor="name" className="text-sm font-medium">
+          Your name
+        </label>
+        <input
+          id="name"
+          name="name"
+          type="text"
+          required
+          minLength={2}
+          maxLength={80}
+          autoComplete="name"
+          defaultValue={state.values?.name}
+          className={fieldClass}
+        />
+      </div>
 
-        <form className="relative flex flex-col gap-6 bg-white/5 border border-white/10 rounded-2xl p-8 backdrop-blur-xl">
-          <div className="absolute inset-0 rounded-2xl opacity-20  from-blue-500 to-purple-500 blur-2xl pointer-events-none" />
+      <div>
+        <label htmlFor="email" className="text-sm font-medium">
+          Your email
+        </label>
+        <input
+          id="email"
+          name="email"
+          type="email"
+          required
+          autoComplete="email"
+          defaultValue={state.values?.email}
+          className={fieldClass}
+        />
+      </div>
 
-          <div className="relative">
-            <input
-              type="text"
-              name="name"
-              required
-              className="peer w-full p-3 bg-transparent border border-white/20 rounded-lg outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition"
-            />
-            <label
-              className="absolute left-3 top-3 text-gray-400 text-sm transition-all 
-              peer-focus:-top-2 peer-focus:text-xs peer-focus:text-blue-400 
-              peer-valid:-top-2 peer-valid:text-xs"
-            >
-              Your Name
-            </label>
-          </div>
+      <div>
+        <label htmlFor="message" className="text-sm font-medium">
+          Message
+        </label>
+        <textarea
+          id="message"
+          name="message"
+          required
+          minLength={10}
+          maxLength={2000}
+          rows={5}
+          defaultValue={state.values?.message}
+          className={`${fieldClass} resize-y`}
+        />
+      </div>
 
-          <div className="relative">
-            <input
-              type="email"
-              name="email"
-              required
-              className="peer w-full p-3 bg-transparent border border-white/20 rounded-lg outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition"
-            />
-            <label
-              className="absolute left-3 top-3 text-gray-400 text-sm transition-all 
-              peer-focus:-top-2 peer-focus:text-xs peer-focus:text-blue-400 
-              peer-valid:-top-2 peer-valid:text-xs"
-            >
-              Your Email
-            </label>
-          </div>
+      {/* Spam trap: people never see this field, bots fill it. */}
+      <input
+        type="text"
+        name="company"
+        tabIndex={-1}
+        autoComplete="off"
+        aria-hidden="true"
+        className="hidden"
+      />
 
-          <div className="relative">
-            <textarea
-              name="description"
-              rows={4}
-              required
-              className="peer w-full p-3 bg-transparent border border-white/20 rounded-lg outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition resize-none"
-            />
-            <label
-              className="absolute left-3 top-3 text-gray-400 text-sm transition-all 
-              peer-focus:-top-2 peer-focus:text-xs peer-focus:text-blue-400 
-              peer-valid:-top-2 peer-valid:text-xs"
-            >
-              Your Message
-            </label>
-          </div>
+      <div className="flex flex-wrap items-center gap-4">
+        <button
+          type="submit"
+          disabled={pending}
+          className="site-button site-button-primary disabled:opacity-60"
+        >
+          {pending ? "Sending…" : "Send message"}
+        </button>
 
-          <button
-            type="submit"
-            className="mt-2 py-3 rounded-lg bg-gradient-to-r from-blue-500 to-purple-600 font-medium hover:opacity-90 transition shadow-md"
-          >
-            Send Message
-          </button>
-        </form>
-      </motion.div>
-    </section>
+        <p
+          role="status"
+          className={`text-sm ${
+            state.status === "error" ? "text-red-700" : "text-live"
+          }`}
+        >
+          {state.message}
+        </p>
+      </div>
+    </form>
   );
 }
